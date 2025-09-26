@@ -14,6 +14,8 @@ contract SimpleStorage {
     // declaring the array for person by listOfPeople
     Person[] public listOfPeople;
 
+    mapping(string => uint256) public nameToFavoriteNumber;
+
     // func to store the number typed by the user
     function store(uint256 _favoriteNumber) public {
         myFavoriteNumber = _favoriteNumber;
@@ -27,5 +29,6 @@ contract SimpleStorage {
     // main func to add a new person to the struct Person and storing data by memory type of storage
     function addPerson(string memory _name, uint256 _favoriteNumber) public {
         listOfPeople.push(Person(_favoriteNumber, _name));
+        nameToFavoriteNumber[_name] = _favoriteNumber;
     }
 }
